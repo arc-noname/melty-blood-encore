@@ -1,0 +1,14 @@
+{
+	"id": 33,
+	"jp": "両儀式",
+	"en": "SHIKI RYOUGI",
+	"short": "RYOUGI",
+	"desc": "Sees the lines of death. Knife, fast dashes and counters at close range.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.47, 0.31], "size": 130, "flip": false, "right": 0.663},
+		"banner": {"frame": [132, 80, 170], "face": [0.5, 0.36]},
+		"vs": {"cut": [100, 232], "flash": [145, 200], "cutin": [258, 183]}
+	}
+}

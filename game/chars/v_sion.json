@@ -1,0 +1,14 @@
+{
+	"id": 11,
+	"jp": "吸血鬼シオン",
+	"en": "SION TATARI",
+	"short": "TATARI",
+	"desc": "Sion turned vampire. Blood threads, dashes and pressure at any range.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.45, 0.22], "size": 130, "flip": false},
+		"banner": {"frame": [148, 86, 172], "face": [0.49, 0.26]},
+		"vs": {"cut": [112, 215], "flash": [151, 250], "cutin": [272, 148]}
+	}
+}

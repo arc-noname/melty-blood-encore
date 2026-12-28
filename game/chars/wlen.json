@@ -1,0 +1,15 @@
+{
+	"id": 23,
+	"jp": "白レン",
+	"en": "WHITE LEN",
+	"short": "W LEN",
+	"desc": "An ice familiar. Ice traps, mobility and varied string follow-ups.",
+	"stars": 2,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.8, 0.35], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": -64},
+		"banner": {"frame": [124, 138, 192], "face": [0.8, 0.33]},
+		"vs": {"cut": [118, 232], "flash": [127, 237], "cutin": [400, 180]}
+	}
+}

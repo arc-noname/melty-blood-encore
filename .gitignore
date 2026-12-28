@@ -1,0 +1,15 @@
+# Everything taken from MELTY BLOOD stays out of the repository
+/build/
+/game/.godot/
+/game/sprites/
+/game/music/
+/game/ui_music/
+/game/stages/
+/game/movelist/
+/game/bin/
+/mods/*
+!/mods/README.md
+*.p
+*.HA6
+*.import
+__pycache__/

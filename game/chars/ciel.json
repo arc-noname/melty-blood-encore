@@ -1,0 +1,15 @@
+{
+	"id": 2,
+	"jp": "シエル",
+	"en": "CIEL",
+	"short": "CIEL",
+	"desc": "An agent of the Church. Black Keys at range, jumps and throws up close.",
+	"stars": 2,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.22, 0.31], "size": 134, "flip": true},
+		"select": {"flip": false, "shift": 62},
+		"banner": {"frame": [149, 77, 172], "face": [0.22, 0.31]},
+		"vs": {"cut": [72, 230], "flash": [130, 240], "cutin": [115, 170]}
+	}
+}

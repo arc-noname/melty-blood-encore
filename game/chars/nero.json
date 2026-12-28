@@ -1,0 +1,16 @@
+{
+	"id": 10,
+	"jp": "ネロ・カオス",
+	"en": "NERO CHAOS",
+	"hud": "NERO",
+	"short": "NERO",
+	"desc": "A vampire who holds 666 beasts. Crows, snakes and deer attack at range.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.51, 0.2], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": 50},
+		"banner": {"frame": [122, 30, 200], "face": [0.51, 0.2]},
+		"vs": {"cut": [75, 150], "flash": [123, 200], "cutin": [261, 102]}
+	}
+}

@@ -1,0 +1,163 @@
+{
+ "name": "Proto",
+ "comment": "Original test fighter. 128 units = 1 px of the 640x480 screen; speed and acceleration are units per tick at 60 Hz.",
+ "push_width": 22,
+ "height": 150,
+ "poses": {
+  "idle0":   {"squat": 0.00, "lean": 0,   "step": 0.0,  "arm": 0.2, "tuck": 0},
+  "idle1":   {"squat": 0.04, "lean": 0,   "step": 0.0,  "arm": 0.25, "tuck": 0},
+  "walk0":   {"squat": 0.03, "lean": 4,   "step": -0.8, "arm": 0.2, "tuck": 0},
+  "walk1":   {"squat": 0.06, "lean": 4,   "step": 0.0,  "arm": 0.2, "tuck": 0},
+  "walk2":   {"squat": 0.03, "lean": 4,   "step": 0.8,  "arm": 0.2, "tuck": 0},
+  "walk3":   {"squat": 0.06, "lean": 4,   "step": 0.0,  "arm": 0.2, "tuck": 0},
+  "bwalk0":  {"squat": 0.03, "lean": -5,  "step": 0.6,  "arm": 0.4, "tuck": 0},
+  "bwalk1":  {"squat": 0.06, "lean": -5,  "step": 0.0,  "arm": 0.4, "tuck": 0},
+  "bwalk2":  {"squat": 0.03, "lean": -5,  "step": -0.6, "arm": 0.4, "tuck": 0},
+  "bwalk3":  {"squat": 0.06, "lean": -5,  "step": 0.0,  "arm": 0.4, "tuck": 0},
+  "crouch0": {"squat": 0.25, "lean": 6,   "step": 0.3,  "arm": 0.3, "tuck": 0},
+  "crouch1": {"squat": 0.45, "lean": 10,  "step": 0.4,  "arm": 0.4, "tuck": 0},
+  "turn":    {"squat": 0.05, "lean": 0,   "step": 0.0,  "arm": 0.0, "tuck": 0, "flat": 1},
+  "prejump": {"squat": 0.30, "lean": 6,   "step": 0.0,  "arm": 0.6, "tuck": 0},
+  "rise":    {"squat": 0.00, "lean": -4,  "step": 0.5,  "arm": 0.9, "tuck": 0.3},
+  "apex":    {"squat": 0.00, "lean": 0,   "step": 0.0,  "arm": 0.6, "tuck": 0.8},
+  "fall":    {"squat": 0.00, "lean": 4,   "step": -0.4, "arm": 0.4, "tuck": 0.3},
+  "land":    {"squat": 0.35, "lean": 8,   "step": 0.2,  "arm": 0.5, "tuck": 0},
+  "dash0":   {"squat": 0.15, "lean": 18,  "step": -0.7, "arm": 0.1, "tuck": 0},
+  "dash1":   {"squat": 0.10, "lean": 24,  "step": 0.7,  "arm": 0.0, "tuck": 0},
+  "brake":   {"squat": 0.20, "lean": -6,  "step": 0.8,  "arm": 0.5, "tuck": 0},
+  "bdash":   {"squat": 0.05, "lean": -18, "step": 0.6,  "arm": 0.7, "tuck": 0.4},
+  "adash":   {"squat": 0.00, "lean": 28,  "step": -0.5, "arm": 0.0, "tuck": 0.2},
+  "abdash":  {"squat": 0.00, "lean": -20, "step": 0.5,  "arm": 0.8, "tuck": 0.5}
+ },
+ "patterns": {
+  "stand": {"frames": [
+   {"dur": 10, "pose": "idle0", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand", "control": true},
+   {"dur": 10, "pose": "idle1", "control": true, "next": {"goto": 0}}
+  ]},
+  "walk_fwd": {"frames": [
+   {"dur": 5, "pose": "walk0", "vec": {"xm": "set", "x": 120}, "stance": "stand", "control": true},
+   {"dur": 6, "pose": "walk1", "vec": {"xm": "set", "x": 420}, "control": true},
+   {"dur": 6, "pose": "walk2", "control": true},
+   {"dur": 6, "pose": "walk3", "control": true},
+   {"dur": 6, "pose": "walk0", "control": true, "next": {"goto": 1}}
+  ]},
+  "walk_back": {"frames": [
+   {"dur": 4, "pose": "bwalk0", "vec": {"xm": "set", "x": -80}, "stance": "stand", "control": true},
+   {"dur": 7, "pose": "bwalk1", "vec": {"xm": "set", "x": -300}, "control": true},
+   {"dur": 7, "pose": "bwalk2", "control": true},
+   {"dur": 7, "pose": "bwalk3", "control": true},
+   {"dur": 7, "pose": "bwalk0", "control": true, "next": {"goto": 1}}
+  ]},
+  "crouch_start": {"frames": [
+   {"dur": 3, "pose": "crouch0", "vec": {"xm": "set", "x": 0}, "stance": "crouch", "control": true},
+   {"dur": 3, "pose": "crouch1", "control": true, "next": {"pattern": "crouch"}}
+  ]},
+  "crouch": {"frames": [
+   {"dur": 60, "pose": "crouch1", "vec": {"xm": "set", "x": 0}, "stance": "crouch", "control": true, "next": {"goto": 0}}
+  ]},
+  "stand_up": {"frames": [
+   {"dur": 3, "pose": "crouch0", "stance": "stand", "control": true},
+   {"dur": 3, "pose": "idle0", "control": true, "next": {"pattern": "stand"}}
+  ]},
+  "turn": {"frames": [
+   {"dur": 3, "pose": "turn", "vec": {"xm": "set", "x": 0}, "stance": "stand", "control": true, "next": {"pattern": "stand"}}
+  ]},
+  "crouch_turn": {"frames": [
+   {"dur": 3, "pose": "crouch1", "stance": "crouch", "control": true, "next": {"pattern": "crouch"}}
+  ]},
+
+  "jump_up": {"land": "jump_land", "frames": [
+   {"dur": 3, "pose": "prejump", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": 0, "ym": "set", "y": -2750, "ay": 145}, "stance": "air"},
+   {"dur": 6, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 4}}
+  ]},
+  "jump_fwd": {"land": "jump_land", "frames": [
+   {"dur": 3, "pose": "prejump", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": 520, "ym": "set", "y": -2750, "ay": 145}, "stance": "air"},
+   {"dur": 6, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 4}}
+  ]},
+  "jump_back": {"land": "jump_land", "frames": [
+   {"dur": 3, "pose": "prejump", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": -400, "ym": "set", "y": -2750, "ay": 145}, "stance": "air"},
+   {"dur": 6, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 4}}
+  ]},
+  "hjump_up": {"land": "jump_land", "frames": [
+   {"dur": 3, "pose": "prejump", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": 0, "ym": "set", "y": -3300, "ay": 140}, "stance": "air"},
+   {"dur": 8, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 4}}
+  ]},
+  "hjump_fwd": {"land": "jump_land", "frames": [
+   {"dur": 3, "pose": "prejump", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": 700, "ym": "set", "y": -3300, "ay": 140}, "stance": "air"},
+   {"dur": 8, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 4}}
+  ]},
+  "hjump_back": {"land": "jump_land", "frames": [
+   {"dur": 3, "pose": "prejump", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": -560, "ym": "set", "y": -3300, "ay": 140}, "stance": "air"},
+   {"dur": 8, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 4}}
+  ]},
+  "djump_up": {"land": "jump_land", "frames": [
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": 0, "ym": "set", "y": -2450, "ay": 145}, "stance": "air"},
+   {"dur": 6, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 3}}
+  ]},
+  "djump_fwd": {"land": "jump_land", "frames": [
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": 480, "ym": "set", "y": -2450, "ay": 145}, "stance": "air"},
+   {"dur": 6, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 3}}
+  ]},
+  "djump_back": {"land": "jump_land", "frames": [
+   {"dur": 4, "pose": "rise", "vec": {"xm": "set", "x": -380, "ym": "set", "y": -2450, "ay": 145}, "stance": "air"},
+   {"dur": 6, "pose": "rise", "air_control": true},
+   {"dur": 8, "pose": "apex", "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 3}}
+  ]},
+  "jump_land": {"frames": [
+   {"dur": 3, "pose": "land", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand", "next": {"pattern": "stand"}}
+  ]},
+
+  "dash": {"frames": [
+   {"dur": 3, "pose": "dash0", "vec": {"xm": "set", "x": 300}, "stance": "stand"},
+   {"dur": 4, "pose": "dash1", "vec": {"xm": "set", "x": 1600}, "jump_ok": true, "slide": 1},
+   {"dur": 5, "pose": "dash0", "jump_ok": true, "slide": 1},
+   {"dur": 5, "pose": "dash1", "vec": {"xm": "set", "x": 1450}, "hold": {"dir": "fwd", "goto": 2}, "jump_ok": true, "slide": 1},
+   {"dur": 6, "pose": "brake", "vec": {"xm": "set", "x": 900, "ax": -60}},
+   {"dur": 6, "pose": "brake", "control": true, "next": {"pattern": "stand"}}
+  ]},
+  "backdash": {"land": "backdash_land", "frames": [
+   {"dur": 2, "pose": "prejump", "vec": {"xm": "set", "x": 0}, "stance": "stand", "invuln": true},
+   {"dur": 6, "pose": "bdash", "vec": {"xm": "set", "x": -1550, "ym": "set", "y": -760, "ay": 100}, "stance": "air", "invuln": true},
+   {"dur": 60, "pose": "bdash", "next": {"goto": 2}}
+  ]},
+  "backdash_land": {"frames": [
+   {"dur": 6, "pose": "land", "vec": {"xm": "set", "x": 0, "ym": "set", "y": 0}, "stance": "stand"},
+   {"dur": 3, "pose": "idle0", "control": true, "next": {"pattern": "stand"}}
+  ]},
+  "airdash_fwd": {"land": "jump_land", "frames": [
+   {"dur": 2, "pose": "adash", "vec": {"xm": "set", "x": 400, "ym": "set", "y": 0, "ay": 0}, "stance": "air"},
+   {"dur": 10, "pose": "adash", "vec": {"xm": "set", "x": 1500, "ym": "set", "y": 0, "ay": 0}},
+   {"dur": 6, "pose": "apex", "vec": {"ym": "set", "y": 0, "ay": 145}, "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 3}}
+  ]},
+  "airdash_back": {"land": "jump_land", "frames": [
+   {"dur": 2, "pose": "abdash", "vec": {"xm": "set", "x": -300, "ym": "set", "y": 0, "ay": 0}, "stance": "air"},
+   {"dur": 9, "pose": "abdash", "vec": {"xm": "set", "x": -1150, "ym": "set", "y": 0, "ay": 0}},
+   {"dur": 6, "pose": "apex", "vec": {"ym": "set", "y": 0, "ay": 145}, "air_control": true},
+   {"dur": 6, "pose": "fall", "air_control": true, "next": {"goto": 3}}
+  ]}
+ }
+}

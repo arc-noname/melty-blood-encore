@@ -1,0 +1,16 @@
+{
+	"id": 19,
+	"jp": "完全武装シエル",
+	"en": "POWERED CIEL",
+	"short": "P CIEL",
+	"result": "POWERED CIEL",
+	"desc": "Ciel in full armament: the Seventh Holy Scripture, grabs and lightning.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.3, 0.34], "size": 134, "flip": true},
+		"select": {"flip": true, "shift": -60},
+		"banner": {"frame": [154, 72, 172], "face": [0.3, 0.34]},
+		"vs": {"cut": [90, 235], "flash": [205, 215], "cutin": [155, 180]}
+	}
+}

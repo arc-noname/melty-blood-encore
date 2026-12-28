@@ -1,0 +1,15 @@
+{
+	"id": 22,
+	"jp": "蒼崎青子",
+	"en": "AOKO AOZAKI",
+	"short": "AOKO",
+	"desc": "A magician. Powerful projectiles and magic pressure at any range.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.72, 0.36], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": -44},
+		"banner": {"frame": [146, 48, 184], "face": [0.72, 0.36]},
+		"vs": {"cut": [88, 215], "flash": [164, 250], "cutin": [370, 188]}
+	}
+}

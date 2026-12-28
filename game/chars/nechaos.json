@@ -1,0 +1,15 @@
+{
+	"id": 25,
+	"jp": "ネコアルク・カオス",
+	"en": "NECO-ARC CHAOS",
+	"short": "CHAOS",
+	"result": "NECO-ARC CHAOS",
+	"desc": "A Neco-Arc with Nero's powers: beams, cats and a deer.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.47, 0.37], "size": 134, "flip": false},
+		"banner": {"frame": [154, 250, 172], "face": [0.47, 0.37]},
+		"vs": {"cut": [100, 215], "flash": [130, 285], "cutin": [235, 200]}
+	}
+}

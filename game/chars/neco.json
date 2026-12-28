@@ -1,0 +1,15 @@
+{
+	"id": 20,
+	"jp": "ネコアルク",
+	"en": "NECO-ARC",
+	"short": "NECO",
+	"desc": "A cat resembling Arcueid. The smallest fighter in the game, shoots beams from her eyes.",
+	"stars": 2,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.55, 0.36], "size": 128, "flip": false},
+		"select": {"flip": false, "shift": 20},
+		"banner": {"frame": [170, 240, 140], "face": [0.48, 0.36]},
+		"vs": {"cut": [80, 195], "flash": [105, 300], "cutin": [247, 186]}
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"id": 5,
+	"jp": "翡翠",
+	"en": "HISUI",
+	"short": "HISUI",
+	"desc": "A maid of the Tohno mansion. Places objects on the stage and keeps opponents at range.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.27, 0.28], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": 74},
+		"banner": {"frame": [157, 102, 172], "face": [0.27, 0.28]},
+		"vs": {"cut": [100, 205], "flash": [112, 235], "cutin": [138, 145]}
+	}
+}

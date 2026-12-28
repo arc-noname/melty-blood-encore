@@ -1,0 +1,17 @@
+{
+	"id": 0,
+	"jp": "シオン",
+	"en": "SION ELTNAM ATLASIA",
+	"hud": "SION ELTNAM",
+	"banner": "SION ELTNAM",
+	"short": "SION",
+	"desc": "An alchemist of Atlas. An Etherlite thread and a pistol with limited ammo.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.77, 0.27], "size": 124, "flip": false},
+		"select": {"flip": false, "shift": -84},
+		"banner": {"frame": [158, 104, 172], "face": [0.77, 0.33]},
+		"vs": {"cut": [104, 217], "flash": [161, 191], "cutin": [404, 164]}
+	}
+}

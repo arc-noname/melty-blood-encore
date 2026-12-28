@@ -1,0 +1,17 @@
+{
+	"id": 31,
+	"jp": "ロア",
+	"en": "MICHAEL ROA VALDAMJONG",
+	"hud": "MICHAEL ROA",
+	"banner": "MICHAEL ROA",
+	"short": "ROA",
+	"desc": "A reincarnating vampire. Lightning, charge building and seals on the stage.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.77, 0.27], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": -70},
+		"banner": {"frame": [152, 58, 172], "face": [0.77, 0.27]},
+		"vs": {"cut": [140, 142], "flash": [125, 188], "cutin": [408, 125]}
+	}
+}

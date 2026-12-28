@@ -1,0 +1,16 @@
+{
+	"id": 30,
+	"jp": "リーズバイフェ",
+	"en": "RIESBYFE STRIDBERG",
+	"hud": "RIESBYFE",
+	"short": "RIESBYFE",
+	"desc": "A Church knight with the shield Gamaliel. Charges, projectile reflection and stake attacks.",
+	"stars": 2,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.36, 0.28], "size": 134, "flip": true},
+		"select": {"flip": false, "shift": 60},
+		"banner": {"frame": [149, 68, 172], "face": [0.36, 0.28]},
+		"vs": {"cut": [112, 200], "flash": [125, 265], "cutin": [190, 140]}
+	}
+}

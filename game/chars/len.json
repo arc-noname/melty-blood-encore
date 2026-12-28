@@ -1,0 +1,15 @@
+{
+	"id": 18,
+	"jp": "レン",
+	"en": "LEN",
+	"short": "LEN",
+	"desc": "A familiar of dreams. Small and fast: ice, teleports and cats, plus light traps in Full Moon.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.43, 0.33], "size": 134, "flip": true},
+		"select": {"flip": true, "shift": -20},
+		"banner": {"frame": [152, 150, 172], "face": [0.43, 0.33]},
+		"vs": {"cut": [105, 240], "flash": [105, 255], "cutin": [220, 172]}
+	}
+}

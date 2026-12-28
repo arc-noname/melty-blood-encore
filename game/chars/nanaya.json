@@ -1,0 +1,14 @@
+{
+	"id": 15,
+	"jp": "七夜志貴",
+	"en": "SHIKI NANAYA",
+	"short": "NANAYA",
+	"desc": "Shiki of the Nanaya clan. Fast movement, knife and kick attacks from different sides.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.71, 0.25], "size": 134, "flip": true},
+		"banner": {"frame": [149, 50, 172], "face": [0.71, 0.25]},
+		"vs": {"cut": [85, 205], "flash": [150, 265], "cutin": [365, 130]}
+	}
+}

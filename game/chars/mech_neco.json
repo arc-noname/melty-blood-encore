@@ -1,0 +1,16 @@
+{
+	"id": 34,
+	"jp": "ネコ＆メカヒスイ",
+	"en": "NECO & MECH",
+	"short": "NECO MECH",
+	"result": "NECO & MECH",
+	"desc": "Mech-Hisui and Neco-Arc as a pair: partner beams on command and throwing her at the opponent.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"pair": {"parts": ["m_hisui_m", "neco_p"], "swap": false},
+	"art": {
+		"hud": {"face": [0.705, 0.21], "size": 134, "flip": true},
+		"banner": {"frame": [130, 80, 240], "face": [0.705, 0.21]},
+		"vs": {"cut": [110, 141], "flash": [145, 240], "eyes": [147, 372], "cutin": [361, 108], "duo": [[110, 141], [110, 350]]}
+	}
+}

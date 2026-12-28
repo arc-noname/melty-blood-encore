@@ -1,0 +1,16 @@
+{
+	"id": 28,
+	"jp": "軋間紅摩",
+	"en": "KOUMA KISHIMA",
+	"hud": "KOUMA",
+	"short": "KOUMA",
+	"desc": "The last of the Kishima line. Fiery grabs and slow armored blows.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.4, 0.29], "size": 150, "flip": true},
+		"select": {"image": "win_0", "flip": false, "shift": 0},
+		"banner": {"frame": [128, 88, 172], "face": [0.42, 0.3]},
+		"vs": {"cut": [100, 250], "flash": [135, 240], "cutin": [228, 158]}
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"id": 6,
+	"jp": "琥珀",
+	"en": "KOHAKU",
+	"short": "KOHAKU",
+	"desc": "A maid of the Tohno mansion. A blade in her broom, vials and plant traps.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.44, 0.28], "size": 134, "flip": false},
+		"banner": {"frame": [139, 92, 172], "face": [0.46, 0.3]},
+		"vs": {"cut": [83, 220], "flash": [112, 231], "cutin": [237, 163]}
+	}
+}

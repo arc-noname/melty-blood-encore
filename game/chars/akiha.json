@@ -1,0 +1,14 @@
+{
+	"id": 3,
+	"jp": "遠野秋葉",
+	"en": "AKIHA TOHNO",
+	"short": "AKIHA",
+	"desc": "Head of the Tohno family. Long-range attacks with her crimson hair and space control.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.4, 0.22], "size": 138, "flip": true},
+		"banner": {"frame": [160, 84, 172], "face": [0.44, 0.26]},
+		"vs": {"cut": [80, 212], "flash": [150, 225], "cutin": [196, 112]}
+	}
+}

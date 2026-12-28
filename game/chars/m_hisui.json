@@ -1,0 +1,16 @@
+{
+	"id": 14,
+	"jp": "メカヒスイ",
+	"en": "MECH-HISUI",
+	"short": "M HISUI",
+	"result": "MECH-HISUI",
+	"desc": "A robot built by Kohaku. Lasers, missiles and generators for fighting at range.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.53, 0.29], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": -60},
+		"banner": {"frame": [156, 84, 172], "face": [0.53, 0.29]},
+		"vs": {"cut": [105, 230], "flash": [198, 196], "cutin": [273, 157]}
+	}
+}

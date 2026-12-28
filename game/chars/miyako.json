@@ -1,0 +1,16 @@
+{
+	"id": 8,
+	"jp": "有間都古",
+	"en": "MIYAKO ARIMA",
+	"hud": "MIYAKO",
+	"short": "MIYAKO",
+	"desc": "Shiki's cousin and a kung fu fighter. Strong up close and in the air.",
+	"stars": 2,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.48, 0.24], "size": 134, "flip": false},
+		"select": {"image": "win_0", "flip": true, "shift": -14},
+		"banner": {"frame": [150, 138, 172], "face": [0.48, 0.24]},
+		"vs": {"cut": [125, 195], "flash": [130, 292], "cutin": [248, 122]}
+	}
+}

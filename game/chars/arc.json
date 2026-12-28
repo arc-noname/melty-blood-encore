@@ -1,0 +1,17 @@
+{
+	"id": 1,
+	"jp": "アルクェイド",
+	"en": "ARCUEID BRUNESTUD",
+	"hud": "ARCUEID",
+	"banner": "ARCUEID",
+	"short": "ARCUEID",
+	"result": "ARC",
+	"desc": "A True Ancestor. Fast claws, dashes and close pressure. Good for beginners.",
+	"stars": 2,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.59, 0.25], "size": 134, "flip": false},
+		"banner": {"frame": [143, 70, 172], "face": [0.62, 0.26]},
+		"vs": {"cut": [123, 206], "flash": [186, 205], "cutin": [318, 132]}
+	}
+}

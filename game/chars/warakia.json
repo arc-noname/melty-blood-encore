@@ -1,0 +1,15 @@
+{
+	"id": 9,
+	"jp": "ワラキアの夜",
+	"en": "NIGHT OF WALLACHIA",
+	"hud": "WALLACHIA",
+	"short": "WALLACHIA",
+	"desc": "The Night of Wallachia, a vampire born of rumors. A cape, whirlwinds and summoned shadows.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.55, 0.22], "size": 134, "flip": false},
+		"banner": {"frame": [135, 40, 164], "face": [0.55, 0.22]},
+		"vs": {"cut": [85, 210], "flash": [170, 220], "cutin": [282, 113]}
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"id": 29,
+	"jp": "遠野秋葉",
+	"en": "SEIFUKU AKIHA",
+	"short": "S AKIHA",
+	"desc": "Akiha in her school uniform. Sets fire traps and detonates them on command.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.54, 0.28], "size": 134, "flip": false},
+		"banner": {"frame": [155, 82, 172], "face": [0.54, 0.28]},
+		"vs": {"cut": [105, 222], "flash": [190, 230], "cutin": [275, 145]}
+	}
+}

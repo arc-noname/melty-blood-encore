@@ -1,0 +1,16 @@
+{
+	"id": 35,
+	"jp": "琥珀＆メカヒスイ",
+	"en": "KOHAKU & MECH",
+	"short": "MAID MECH",
+	"result": "KOHAKU & MECH",
+	"desc": "Kohaku and Mech-Hisui as a pair: a sword, electricity, a cable grab and the robot's weapons.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"pair": {"parts": ["kohaku_m", "m_hisui_p"], "swap": false},
+	"art": {
+		"hud": {"face": [0.27, 0.27], "size": 142, "flip": false, "right": 0.53},
+		"banner": {"frame": [150, 75, 210], "face": [0.315, 0.225]},
+		"vs": {"cut": [70, 385], "flash": [150, 240], "eyes": [185, 370], "cutin": [161, 115], "duo": [[66, 385], [110, 118]]}
+	}
+}

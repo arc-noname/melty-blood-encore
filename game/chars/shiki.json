@@ -1,0 +1,15 @@
+{
+	"id": 7,
+	"jp": "遠野志貴",
+	"en": "SHIKI TOHNO",
+	"short": "SHIKI",
+	"desc": "Sees the lines of death. A fast knife fighter for close range.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.27, 0.22], "size": 134, "flip": true},
+		"select": {"flip": true, "shift": -76},
+		"banner": {"frame": [138, 50, 160], "face": [0.27, 0.22]},
+		"vs": {"cut": [95, 262], "flash": [143, 237], "cutin": [150, 118]}
+	}
+}

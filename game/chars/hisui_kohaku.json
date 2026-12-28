@@ -1,0 +1,14 @@
+{
+	"id": 4,
+	"jp": "翡翠＆琥珀",
+	"en": "HISUI & KOHAKU",
+	"short": "SISTERS",
+	"desc": "Hisui and Kohaku as a pair: one fights, the other assists on command. Swap with 22D.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"pair": {"parts": ["hisui", "kohaku"], "swap": true},
+	"art": {
+		"banner": {"frame": [160, 74, 160], "face": [0.4, 0.2]},
+		"vs": {"cut": [95, 365], "flash": [222, 272], "eyes": [228, 380], "cutin": [215, 120], "duo": [[98, 388], [92, 104]]}
+	}
+}

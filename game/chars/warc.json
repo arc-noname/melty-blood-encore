@@ -1,0 +1,15 @@
+{
+	"id": 12,
+	"jp": "暴走アルクェイド",
+	"en": "RED ARCUEID",
+	"short": "R ARC",
+	"desc": "Arcueid ruled by bloodlust. Teleports, claw waves and a long-range grab.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.75, 0.25], "size": 134, "flip": false},
+		"select": {"flip": false, "shift": -40},
+		"banner": {"frame": [126, 84, 172], "face": [0.75, 0.25]},
+		"vs": {"cut": [98, 240], "flash": [85, 225], "cutin": [378, 122]}
+	}
+}

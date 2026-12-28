@@ -1,0 +1,15 @@
+{
+	"id": 13,
+	"jp": "赤主秋葉",
+	"en": "VERMILION AKIHA",
+	"short": "V AKIHA",
+	"desc": "Akiha overtaken by her crimson blood. Fire on the stage, long-range hair attacks, energy drain.",
+	"stars": 3,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.28, 0.33], "size": 134, "flip": false},
+		"select": {"image": "win_1", "flip": true, "shift": -20},
+		"banner": {"frame": [146, 60, 172], "face": [0.28, 0.33]},
+		"vs": {"cut": [92, 175], "flash": [133, 240], "cutin": [148, 168]}
+	}
+}

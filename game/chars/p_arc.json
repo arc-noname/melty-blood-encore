@@ -1,0 +1,15 @@
+{
+	"id": 51,
+	"jp": "真祖アルクェイド",
+	"en": "ARCHETYPE: EARTH",
+	"short": "EARTH",
+	"desc": "Arcueid with the power of the planet. Pillars of light, gusts of wind and flight.",
+	"stars": 4,
+	"moons": ["C", "H", "F"],
+	"art": {
+		"hud": {"face": [0.27, 0.225], "size": 148, "flip": false},
+		"select": {"image": "win_0", "flip": false, "shift": -10},
+		"banner": {"frame": [160, 48, 196], "face": [0.23, 0.22]},
+		"vs": {"cut": [117, 185], "flash": [163, 216], "cutin": [131, 108]}
+	}
+}

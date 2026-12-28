@@ -1,0 +1,27 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="Melty Blood Encore"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Melty Blood Encore"
+run/main_scene="res://scenes/frame.tscn"
+config/features=PackedStringArray("4.6")
+config/icon="res://icon.png"
+config/windows_native_icon="res://icon.ico"
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=480
+window/size/window_width_override=1706
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
+
+[physics]
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=1
+
+[rendering]
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
