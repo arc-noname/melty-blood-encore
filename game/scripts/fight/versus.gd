@@ -86,6 +86,8 @@ var fx_extra: Control
 var fade := 1.0
 var music_idx := -1
 const RESULT_MUSIC := "res://ui_music/result.ogg"
+const RESULT_SPARE := "res://music/bgmme98.ogg"
+const RESULT_SPARE_LOOP := 1.776
 const RESULT_LOOP := 1.967
 var result_music: AudioStreamPlayer
 var view: Control
@@ -357,19 +359,19 @@ func sync_music() -> void:
 		main.music.play_index(music_idx)
 	_result_music(music_want == "result")
 
+static func result_stream() -> AudioStream:
+	var st := UiTrack.open(RESULT_MUSIC, RESULT_LOOP)
+	return st if st != null else UiTrack.open(RESULT_SPARE, RESULT_SPARE_LOOP)
+
 func _result_music(on: bool) -> void:
 	if not on:
 		if result_music != null:
 			result_music.stop()
 		return
 	if result_music == null:
-		if not Mods.exists(RESULT_MUSIC):
-			return
-		var st := AudioStreamOggVorbis.load_from_file(Mods.file(RESULT_MUSIC))
+		var st := result_stream()
 		if st == null:
 			return
-		st.loop = true
-		st.loop_offset = RESULT_LOOP
 		result_music = AudioStreamPlayer.new()
 		result_music.stream = st
 		result_music.volume_db = Settings.MUSIC_BASE_DB

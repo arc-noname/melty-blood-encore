@@ -2,9 +2,19 @@
 
 A fan reimplementation of the **MELTY BLOOD Actress Again Current Code** (MBAACC) fighting engine in [Godot 4.6](https://godotengine.org), written from scratch in GDScript.
 
+The project started as something for the author and friends. It was put online later so that other people can use it too.
+
+| | |
+|---|---|
+| ![Shiki Ryougi against Wallachia](docs/fight_ryougi.gif) | ![Shiki Tohno against Arcueid](docs/fight_shiki.gif) |
+| ![Ciel against Akiha](docs/fight_ciel.gif) | ![White Len against Sion Tatari](docs/fight_wlen.gif) |
+| ![Main menu](docs/menu.jpg) | ![Character select](docs/select.jpg) |
+
+*Gameplay recorded in this engine, CPU against CPU.*
+
 The engine reads move data, sprites, sounds, stages and music from **your own copy** of the game and plays them by the rules worked out from the original executable, its data files and frame-by-frame recordings.
 
-> **No game files are included.** You need your own copy of MBAACC. A second game, *MELTY BLOOD Act Cadenza*, is an optional dependency for menu music and the announcer, see [Act Cadenza](#act-cadenza-optional-dependency).
+> The repository holds the code only. To build from it you need your own copy of MBAACC. A second game, *MELTY BLOOD Act Cadenza*, is an optional dependency for menu music and the announcer, see [Act Cadenza](#act-cadenza-optional-dependency).
 
 ## Features
 
@@ -58,7 +68,7 @@ Run the commands from the repository folder. Replace the paths with your own.
 
 Optional steps:
 
-- **Standalone build.** Creates `build/release/Melty Blood Encore` with `Play.bat`; nothing needs to be installed to run it. It contains game files, so keep it to yourself.
+- **Standalone build.** Creates `build/release/Melty Blood Encore` with `Play.bat`; nothing needs to be installed to run it.
 
   ```powershell
   python -X utf8 tools/make_build.py --godot="C:/Godot/Godot_v4.6.2-stable_win64.exe"
@@ -81,13 +91,14 @@ Optional steps:
 Some of the presentation is not MBAACC material. It comes from *MELTY BLOOD Act Cadenza* and has to be imported from **your own copy** of that game:
 
 - music of the main menu, online menu, character select and VS screen;
+- "Bad Presentiment" for the victory screen;
 - the "match found" sound;
 - the announcer's voice;
 - most of the profile icons (faces from the dialogue scenes).
 
 To import: open **Mods** in the main menu and choose the Act Cadenza import, or drop the game folder onto the window. The archives `01.p`, `04.p` and `10.p` are required. The import creates a personal mod, `mods/cadenza`, which can be turned off or deleted like any other mod.
 
-**Without Act Cadenza** the game is fully playable: those screens have no music, the announcer is the standard one from MBAACC, and there are two profile icons.
+**Without Act Cadenza** the game is fully playable: the menus and the VS screen have no music, the victory screen plays "Cinch!" from MBAACC, the announcer is the standard one from MBAACC, and there are two profile icons.
 
 ## Default controls
 
@@ -104,7 +115,9 @@ Tab or Start opens the menu during a fight. Everything can be changed in Setting
 
 One player creates a room and sends its code to the others. The code contains the host's IP address and port, so share it only with people you trust. Outside a local network or a VPN such as Tailscale or Radmin, one of the UDP ports 17420 to 17427 must be open on the host's side; the room menu can ask the router for that through UPnP.
 
-Both sides need the same version of the engine and of the fighter data. If the two simulations ever disagree, the match stops instead of continuing with different results.
+On early builds the author played online with real people, and the connection felt better than in CCCaster and the official *MELTY BLOOD: TYPE LUMINA*. This is a personal impression, not a measurement.
+
+Both sides need the same version of the engine and of the fighter data. A ready-made build and a build made from this repository count as different versions and cannot play with each other, so use the same one on both sides. If the two simulations ever disagree, the match stops instead of continuing with different results.
 
 ## Differences from the original
 
@@ -118,12 +131,11 @@ Different on purpose:
 
 Known gaps and approximations:
 
-- Hit sparks, the shield flash and the EX flash are drawn by the original executable and are not stored in its data files. Their animation is **not included here and is not created by the setup script**, so these effects are missing in a build made from this repository. The matching sounds, hitstop and damage are not affected.
-- The victory screen music is not included and not created by the setup or the Act Cadenza import, so that screen is silent.
+- Hit sparks and slashes follow the formulas of the original executable. The shield flash and the EX flash are approximations fitted to a recording.
 - Only Shiki Tohno, White Len and Shiki Ryougi were compared with recordings of the original game: 369 of 410 recorded sequences match completely. Some of the rest depend on things a replayed recording cannot reproduce.
 - The other fighters follow the game's data and the logic of the executable but were not compared frame by frame.
 - Some rarely seen rules, such as red health, Guard Break details, Initiative Heat and a few cancels after a shield, follow the executable and were not confirmed by a recording.
-- Online play was tested on one computer with simulated latency and packet loss, not yet between two real players over the internet.
+- Early builds were played online between real players. The current netcode was also tested on one computer with simulated latency and packet loss, but there are no measurements against other games.
 
 **This list is not complete.** Timings, damage, sounds or visuals may differ from the original in ways nobody has noticed yet. Do not treat this project as a reference for MBAACC. If you find a difference, please open an issue with the fighter, the moon, the input and, ideally, a recording from the original.
 
@@ -144,6 +156,8 @@ The simulation runs at a fixed 60 ticks per second in integer coordinates (128 u
 
 ## Tools and credits
 
+This project was made with the help of **Claude** (Anthropic) through [Claude Code](https://claude.com/claude-code), from research and code to tests and this documentation.
+
 Used to build and run the project:
 
 - [Godot 4.6.2](https://godotengine.org): engine, GDScript
@@ -155,7 +169,6 @@ Used for research:
 - [Ghidra](https://ghidra-sre.org): studying the game's logic
 - [apitrace](https://github.com/apitrace/apitrace): studying how the game draws its effects
 - A memory probe written for this project, for frame-by-frame recordings of the original
-- [Claude Code](https://claude.com/claude-code): AI assistant used throughout the development
 
 Thanks to the people whose work on the game's formats and mechanics made this possible:
 
@@ -168,4 +181,4 @@ Thanks to the people whose work on the game's formats and mechanics made this po
 
 The code in this repository is licensed under the [GNU General Public License v3.0](LICENSE).
 
-The license covers this project's code only. MELTY BLOOD, its characters, art, music, voices and data belong to TYPE-MOON, FRENCH-BREAD and their other rights holders. This is an unofficial fan project, not affiliated with or endorsed by them. Do not distribute extracted game files or builds that contain them.
+MELTY BLOOD, its characters, art, music and voices belong to TYPE-MOON, FRENCH-BREAD and their other rights holders and are not covered by this license. This is an unofficial fan project.

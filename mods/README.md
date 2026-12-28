@@ -24,7 +24,7 @@ Folders whose names start with `_` or `.` are skipped, which is handy for drafts
 ## mod.json
 
 ```json
-{"id": "tartarus", "name": "Top of Tartarus", "version": "1.0", "author": "Someone", "desc": "What it is."}
+{"id": "night_roof", "name": "Night Rooftop", "version": "1.0", "author": "Someone", "desc": "What it is."}
 ```
 
 | field | meaning |
@@ -83,7 +83,7 @@ Any upscaler will do. In the project folder one command does it: `python tools/u
 
 ```json
 {
-  "title": "Top of Tartarus", "title_es": "Cima del Tártaro",
+  "title": "Night Rooftop", "title_es": "Azotea nocturna",
   "music": {"file": "theme.ogg", "title": "Track title", "loop_pos": 12.5},
   "layers": [
     {"file": "sky.webp", "at": [-400, -600], "scale": 0.333, "parallax": 0.05},

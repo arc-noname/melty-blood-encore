@@ -4,7 +4,6 @@
 
 The path can also be given in the GODOT environment variable. Both the standard and the .NET edition of Godot work;
 for the .NET edition the script also copies GodotSharp and the installed .NET 8 runtime.
-The result contains files of MELTY BLOOD Actress Again Current Code: keep it for yourself, do not distribute it.
 """
 import glob
 import json
@@ -24,13 +23,6 @@ cd /d "%~dp0"
 if exist "engine\\dotnet" set "DOTNET_ROOT=%~dp0engine\\dotnet"
 start "" "engine\\Melty Blood Encore.exe" --path game
 '''
-README = '''Melty Blood Encore: personal build
-Run Play.bat (Windows 10/11, 64-bit). Nothing to install.
-Mods go to the mods folder (see mods/README.md) and are turned on in the Mods menu.
-Contains MBAACC game files: for personal use only, do not distribute.
-'''
-
-
 def option(name):
     return next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--%s=' % name)), '')
 
@@ -46,7 +38,7 @@ def tree(src, dst, skip=lambda rel: False):
 
 def skip_game(rel):
     a = rel.split(os.sep)
-    return a[0] == '.gitignore' or (a[0] == '.godot' and a[1] not in KEEP_CACHE)
+    return a[0] == '.gitignore' or a[-1].endswith('.md') or (a[0] == '.godot' and a[1] not in KEEP_CACHE)
 
 
 def skip_mod(rel):
@@ -93,7 +85,8 @@ def main():
     sharp = os.path.join(os.path.dirname(godot), 'GodotSharp', 'Api', 'Debug')
     if os.path.isdir(sharp):
         base, ver = dotnet()
-        job += tree(sharp, os.path.join(eng, 'GodotSharp', 'Api', 'Debug'))
+        job += tree(sharp, os.path.join(eng, 'GodotSharp', 'Api', 'Debug'),
+                    lambda rel: rel.endswith(('.pdb', '.xml')) or rel.startswith('GodotSharpEditor'))
         for sub in (os.path.join('host', 'fxr', ver), os.path.join('shared', 'Microsoft.NETCore.App', ver)):
             job += tree(os.path.join(base, sub), os.path.join(eng, 'dotnet', sub))
         job += [(os.path.join(base, f), os.path.join(eng, 'dotnet', f)) for f in ('LICENSE.txt', 'ThirdPartyNotices.txt')
@@ -102,8 +95,6 @@ def main():
         list(ex.map(copy, job))
     with open(os.path.join(OUT, 'Play.bat'), 'w', encoding='ascii', newline='\r\n') as f:
         f.write(BAT)
-    with open(os.path.join(OUT, 'README.txt'), 'w', encoding='utf8', newline='\r\n') as f:
-        f.write(README)
     want = {d for _, d in job}
     for p, _ in list(tree(os.path.join(OUT, 'game', 'scripts'), '')):   # two copies of one class_name would not load
         if p not in want:

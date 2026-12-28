@@ -7,7 +7,7 @@ const HEAD := 0x7B9
 const FILE_MAX := 16 << 20
 const NEED := ["01.p", "04.p", "10.p"]
 const MUSIC_WAV := {"found": ["81", 0.03, 0.0, 0.0], "vs": ["97", 0.0, 0.0, 0.44], "select_full": ["82", 0.0, 0.0, 0.04]}
-const MUSIC_OGG := {"menu_abyss": ["80", 3.95], "online_wanderer": ["95", 3.321]}
+const MUSIC_OGG := {"menu_abyss": ["80", 3.95], "online_wanderer": ["95", 3.321], "result": ["71", 0.967]}
 const VOICE := {75: [75, 0], 77: [77, 0], 78: [78, 0], 79: [79, 0], 80: [80, 0], 81: [81, 0], 82: [82, 0], 83: [83, 0], 84: [84, 0],
 	85: [85, 0], 89: [89, 0], 90: [90, 0], 92: [101, 0], 93: [93, 0.77], 94: [102, 0], 96: [104, 0]}
 const VOICE_REST := {86: [86, 0], 91: [91, 0], 95: [100, 0], 97: [105, 0], 98: [106, 0], 99: [107, 0]}
@@ -67,6 +67,8 @@ func _all() -> String:
 		return Loc.t("Couldn't open the archive: %s") % "10.p"
 	var loops := {}
 	for n: String in MUSIC_OGG:
+		if FileAccess.file_exists("res://ui_music/%s.ogg" % n) and n == "result":
+			continue
 		var b := ar.read(MUSIC_OGG[n][0] + ".OGG")
 		if _ogg(b) == null:
 			return Loc.t("Couldn't open the archive: %s") % ("10.p / " + str(MUSIC_OGG[n][0]))
