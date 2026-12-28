@@ -117,7 +117,7 @@ One player creates a room and sends its code to the others. The code contains th
 
 On early builds the author played online with real people, and the connection felt better than in CCCaster and the official *MELTY BLOOD: TYPE LUMINA*. This is a personal impression, not a measurement.
 
-Both sides need the same version of the engine and of the fighter data. A ready-made build and a build made from this repository count as different versions and cannot play with each other, so use the same one on both sides. If the two simulations ever disagree, the match stops instead of continuing with different results.
+Both sides need the same version of the engine and of the fighter data. A ready-made build from Releases and a build made from this repository can play with each other if they come from the same revision and the same version of the MBAACC data. If the two simulations ever disagree, the match stops instead of continuing with different results.
 
 ## Differences from the original
 
