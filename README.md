@@ -4,6 +4,9 @@ A fan reimplementation of the **MELTY BLOOD Actress Again Current Code** (MBAACC
 
 The project started as something for the author and friends. It was put online later so that other people can use it too.
 
+> [!WARNING]
+> **This project is 100% AI-generated.** All of the code, tools, build scripts and documentation were written by an AI model (Claude, working through Claude Code) under the author's direction. No human wrote or reviewed the code line by line. It was checked with automated tests and by playing, and the known gaps are listed in [Differences from the original](#differences-from-the-original). Expect bugs, wrong assumptions and rough edges, and read the code before you trust it with anything.
+
 | | |
 |---|---|
 | ![Shiki Ryougi against Wallachia](docs/fight_ryougi.gif) | ![Shiki Tohno against Arcueid](docs/fight_shiki.gif) |
@@ -156,7 +159,7 @@ The simulation runs at a fixed 60 ticks per second in integer coordinates (128 u
 
 ## Tools and credits
 
-This project was made with the help of **Claude** (Anthropic) through [Claude Code](https://claude.com/claude-code), from research and code to tests and this documentation.
+The code, tools, tests and documentation were written by **Claude** (Anthropic) through [Claude Code](https://claude.com/claude-code), under the author's direction.
 
 Used to build and run the project:
 
