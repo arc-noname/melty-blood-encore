@@ -2,12 +2,12 @@ class_name NetLink
 extends Node
 ##
 
-const PROTO := 3
+const PROTO := 4
 const PORT := 17420
 const PORTS := 8
 const SEATS_MAX := 8
 const ALPHABET := "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
-const CODE_MASK := 0x5A3C96E17
+const CODE_LEN := 10
 const LOST_US := 7000000
 const REL_RESEND_US := 80000
 const COUNT_US := 6000000
@@ -51,6 +51,8 @@ var my_id := 1
 var _next_id := 2
 var _join_ip := ""
 var _join_port := 0
+var _join_room := -1
+var room_no := 0
 var _hello_t := 0
 var _nonce := 0
 var _join_t := 0
@@ -171,17 +173,24 @@ static func ip_int(a: String) -> int:
 static func ip_str(v: int) -> String:
 	return "%d.%d.%d.%d" % [v >> 24 & 255, v >> 16 & 255, v >> 8 & 255, v & 255]
 
-static func make_code(ip: String, p: int) -> String:
+static func make_code(ip: String, p: int, no: int) -> String:
 	var v := ip_int(ip)
 	if v < 0 or p < PORT or p >= PORT + PORTS:
 		return ""
-	var x := (v << 3 | p - PORT) ^ CODE_MASK
+	var x := (no & 1023) << 35 | (v << 3 | p - PORT) ^ _code_mask(no)
 	x = x << 5 | _check(x)
 	var s := ""
-	for i in 8:
+	for i in CODE_LEN:
 		s = ALPHABET[x & 31] + s
 		x >>= 5
-	return s.left(4) + "-" + s.right(4)
+	return s.left(5) + "-" + s.right(5)
+
+static func _code_mask(no: int) -> int:
+	var h := (no & 1023) + 1
+	for i in 4:
+		h = (h * 0x2545F491 + 0x3C6EF35F) & 0x7FFFFFFFF
+		h ^= h >> 13
+	return h
 
 static func _check(x: int) -> int:
 	var c := 7
@@ -195,19 +204,20 @@ static func clean_code(s: String) -> String:
 	for c in s.to_upper().replace("O", "0").replace("I", "1").replace("L", "1"):
 		if ALPHABET.contains(c):
 			out += c
-	return out.left(8)
+	return out.left(CODE_LEN)
 
 static func parse_code(s: String) -> Array:
 	var c := clean_code(s)
-	if c.length() != 8:
+	if c.length() != CODE_LEN:
 		return []
 	var x := 0
 	for ch in c:
 		x = x << 5 | ALPHABET.find(ch)
 	if _check(x >> 5) != (x & 31):
 		return []
-	var v := (x >> 5) ^ CODE_MASK
-	return [ip_str(v >> 3), PORT + (v & 7)]
+	var no := x >> 40
+	var v := (x >> 5 & 0x7FFFFFFFF) ^ _code_mask(no)
+	return [ip_str(v >> 3), PORT + (v & 7), no]
 
 static func parse_addr(s: String) -> Array:
 	var p := s.strip_edges().split(":")
@@ -223,6 +233,9 @@ static func parse_addr(s: String) -> Array:
 
 func host(first := 0) -> bool:
 	is_host = true
+	var r := RandomNumberGenerator.new()
+	r.randomize()
+	room_no = r.randi() & 1023
 	for k in range(first, PORTS):
 		if _open(PORT + k):
 			port = PORT + k
@@ -233,8 +246,9 @@ func host(first := 0) -> bool:
 	_fail(Loc.t("Couldn't bind port %d–%d: close other copies of the game.") % [PORT, PORT + PORTS - 1])
 	return false
 
-func join(ip: String, p: int) -> bool:
+func join(ip: String, p: int, no := -1) -> bool:
 	is_host = false
+	_join_room = no
 	_join_ip = ip
 	_join_port = p
 	_nonce = randi() | 1
@@ -445,7 +459,9 @@ func pump() -> void:
 	if state == JOINING:
 		if now - _hello_t > 200000:
 			_hello_t = now
-			_send(_packet(T_HELLO, _nonce, var_to_bytes(_profile())), _join_ip, _join_port)
+			var me := _profile()
+			me["room"] = _join_room
+			_send(_packet(T_HELLO, _nonce, var_to_bytes(me)), _join_ip, _join_port)
 		if now - _join_t > 12000000:
 			_fail(Loc.t("No answer from %s:%d. Check the code, the VPN and the host's firewall.") % [_join_ip, _join_port])
 		return
@@ -577,12 +593,16 @@ func _hello(b: PackedByteArray, id: int, ip: String, p: int) -> void:
 		if x.nonce == id and x.ip == ip:
 			l = x
 	if l == null:
-		if links.size() >= seats - 1:
-			_send(_packet(T_REFUSE, id, "The room is already full.".to_utf8_buffer()), ip, p)
-			return
 		var d := _dict(b, 7)
 		if _int(d, "v") != PROTO or str(d.get("id", "")) != Net.build_id():
 			_send(_packet(T_REFUSE, id, "Game versions differ: everyone needs the same one.".to_utf8_buffer()), ip, p)
+			return
+		var no := _int(d, "room", -1)
+		if no != -1 and no != room_no:
+			_send(_packet(T_REFUSE, id, "This code is from an earlier room: ask for the new one.".to_utf8_buffer()), ip, p)
+			return
+		if links.size() >= seats - 1:
+			_send(_packet(T_REFUSE, id, "The room is already full.".to_utf8_buffer()), ip, p)
 			return
 		l = Peer.new()
 		l.id = _next_id

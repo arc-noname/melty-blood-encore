@@ -302,6 +302,7 @@ func check_landing() -> void:
 	if hitstun != 0 and not bounce_vec.is_empty():
 		var b: Array = bounce_vec
 		bounce_vec = []
+		ukemi = maxi(ukemi_all - 2, 0)
 		slide_reset()
 		floor_hit()
 		if bounce_seq >= 0 and data.get("seq_map", {}).has(str(bounce_seq)):

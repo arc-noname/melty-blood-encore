@@ -55,8 +55,8 @@ func _ready() -> void:
 			_say(Loc.t("No network found: connect to the internet or turn on your VPN."), true)
 	else:
 		var cf := ConfigFile.new()
-		if cf.load(CFG) == OK:
-			edit = str(cf.get_value("last", "addr" if mode == ADDR else "code", "")).left(24)
+		if mode == ADDR and cf.load(CFG) == OK:
+			edit = str(cf.get_value("last", "addr", "")).left(24)
 		if auto != "":
 			edit = auto
 			_enter()
@@ -68,7 +68,7 @@ func _say(s: String, is_bad := false) -> void:
 func code() -> String:
 	if Net.cur == null or Net.cur.state != Net.HOSTING or addrs.is_empty():
 		return ""
-	return Net.make_code(addrs[addr_i]["ip"], Net.cur.port)
+	return Net.make_code(addrs[addr_i]["ip"], Net.cur.port, Net.cur.room_no)
 
 func _rows() -> Array:
 	var d := Loc.t("auto (by ping)") if Net.delay_set < 0 else "%d" % Net.delay_set
@@ -127,15 +127,15 @@ func _enter() -> void:
 	if a.is_empty():
 		a = Net.parse_addr(edit) if mode == CODE else Net.parse_code(edit)
 	if a.is_empty():
-		_say(Loc.t("The code has a typo: check all 8 characters.") if mode == CODE else Loc.t("That is not an address. Use the form 100.64.0.5 or 100.64.0.5:17420."), true)
+		_say(Loc.t("The code has a typo: check all 10 characters.") if mode == CODE else Loc.t("That is not an address. Use the form 100.64.0.5 or 100.64.0.5:17420."), true)
 		return
-	if auto == "":
+	if auto == "" and mode == ADDR:
 		var cf := ConfigFile.new()
 		cf.load(CFG)
-		cf.set_value("last", "addr" if mode == ADDR else "code", edit)
+		cf.set_value("last", "addr", edit)
 		cf.save(CFG)
 	var net := Net.create(get_tree())
-	if net.join(a[0], a[1]):
+	if net.join(a[0], a[1], a[2] if a.size() > 2 else -1):
 		_say(Loc.t("Connecting to %s…") % a[0])
 	else:
 		_say(net.error, true)
@@ -181,7 +181,7 @@ func _type(c: String) -> void:
 	note = ""
 	if mode == CODE:
 		var raw := Net.clean_code(edit + c)
-		edit = raw.left(4) + ("-" + raw.substr(4) if raw.length() > 4 else "")
+		edit = raw.left(5) + ("-" + raw.substr(5) if raw.length() > 5 else "")
 	elif "0123456789.:".contains(c) and edit.length() < 21:
 		edit += c
 
@@ -308,7 +308,7 @@ func _draw_right() -> void:
 	if mode == HOST and not bad:
 		s = Loc.t("Copied") if copied_t > 0.0 else Loc.t("Waiting for players") + ".".repeat(1 + int(t * 2.5) % 3)
 	elif s == "":
-		s = Loc.t("8 characters, for example %s") % "7K3M-Q9XP" if mode == CODE else Loc.t("For example 100.64.0.5, the port is optional")
+		s = Loc.t("10 characters, for example %s") % "7K3MA-Q9XPD" if mode == CODE else Loc.t("For example 100.64.0.5, the port is optional")
 	draw_multiline_string(font_reg, Vector2(322, 272), s, HORIZONTAL_ALIGNMENT_CENTER, 280, 12, 3, col)
 	if mode == HOST and code() != "":
 		draw_multiline_string(font_light, Vector2(322, 316), Loc.t("Direct address: %s:%d") % [addrs[addr_i]["ip"], Net.cur.port], HORIZONTAL_ALIGNMENT_CENTER, 280, 11, 2, Color(INK, 0.75))

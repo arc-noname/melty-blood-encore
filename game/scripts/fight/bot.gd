@@ -4,19 +4,20 @@ extends RefCounted
 ##
 
 const LEVELS := [
-	{"react": 24, "think": 18, "block": 0.35, "stance": 0.55, "shield": 0.03, "exguard": 0.0, "evade": 0.02, "antiair": 0.12,
+	{"react": 24, "think": 18, "block": 0.35, "stance": 0.55, "shield": 0.02, "exguard": 0.0, "evade": 0.02, "antiair": 0.12,
 		"aggro": 0.45, "confirm": 0.30, "chain": 2, "air_combo": 0.10, "special": 0.12, "ex": 0.08, "super": 0.15,
 		"circuit": 0.25, "spark": 0.10, "tech": 0.35, "gtech": 0.10, "throw_tech": 0.08, "bunker": 0.03, "throw": 0.08, "mix": 0.10},
-	{"react": 15, "think": 10, "block": 0.68, "stance": 0.78, "shield": 0.10, "exguard": 0.15, "evade": 0.05, "antiair": 0.40,
+	{"react": 15, "think": 10, "block": 0.68, "stance": 0.78, "shield": 0.05, "exguard": 0.15, "evade": 0.05, "antiair": 0.40,
 		"aggro": 0.60, "confirm": 0.70, "chain": 3, "air_combo": 0.55, "special": 0.20, "ex": 0.35, "super": 0.55,
 		"circuit": 0.60, "spark": 0.45, "tech": 0.75, "gtech": 0.40, "throw_tech": 0.30, "bunker": 0.12, "throw": 0.14, "mix": 0.22},
-	{"react": 9, "think": 5, "block": 0.92, "stance": 0.93, "shield": 0.22, "exguard": 0.45, "evade": 0.06, "antiair": 0.72,
+	{"react": 9, "think": 5, "block": 0.92, "stance": 0.93, "shield": 0.10, "exguard": 0.45, "evade": 0.06, "antiair": 0.72,
 		"aggro": 0.72, "confirm": 0.95, "chain": 4, "air_combo": 0.90, "special": 0.24, "ex": 0.65, "super": 0.85,
 		"circuit": 0.90, "spark": 0.80, "tech": 0.95, "gtech": 0.65, "throw_tech": 0.60, "bunker": 0.25, "throw": 0.18, "mix": 0.30},
 ]
 const BTN := {"A": 1, "B": 2, "C": 4, "D": 8}
 const U := Fighter.UNITS
 const SEE_AHEAD := 30
+const SHIELD_REST := 240
 const SHIELD_LEAD := 3
 const LV_STAND := 1
 const LV_CROUCH := 4
@@ -34,6 +35,7 @@ var normals := {}
 var _dice := {}
 var _seen_serial := -1
 var _seen_t := 0
+var _shield_rest := 0
 var _cycle := 0
 var _was := 0
 var _route := 0
@@ -232,6 +234,7 @@ func next_input(f: Fighter) -> int:
 		return 5
 	if _who == "" or _who != (f.char_dir if f.char_dir != "" else String(f.data.get("name", "?"))):
 		_learn(f)
+	_shield_rest -= 1
 	var v := _reflex(f)
 	if v < 0:
 		if not queue.is_empty():
@@ -368,9 +371,10 @@ func _defend(f: Fighter) -> int:
 	if not _once("notice", tag, clampf(1.0 - (float(p["react"]) - float(_seen_t + eta)) / 24.0, 0.15, 1.0)):
 		return -1
 	if f.stance == "air":
-		if g & 2 and _once("shield", tag, float(p["shield"]) * 0.8):
+		if g & 2 and _shield_rest <= 0 and _once("shield", tag, float(p["shield"]) * 0.8):
 			if eta <= SHIELD_LEAD:
 				queue.clear(); _use("air_shield")
+				_shield_rest = SHIELD_REST
 				_done("shield")
 				_press(5, "D", 6)
 				return queue.pop_front()
@@ -379,10 +383,11 @@ func _defend(f: Fighter) -> int:
 			return 4
 		return -1
 	var shield_k := 1.6 if f.circuit == Fighter.CIRCUIT_BLOOD_HEAT else 1.0
-	if g & (LV_STAND | LV_CROUCH) and _once("shield", tag, float(p["shield"]) * shield_k):
+	if g & (LV_STAND | LV_CROUCH) and _shield_rest <= 0 and _once("shield", tag, float(p["shield"]) * shield_k):
 		if eta <= SHIELD_LEAD:
 			queue.clear()
 			_done("shield"); _use("shield")
+			_shield_rest = SHIELD_REST
 			var low: bool = g & LV_STAND == 0 or (g & LV_CROUCH != 0 and rng.randf() < 0.35)
 			_press(2 if low else 5, "D", 7)
 			return queue.pop_front()
@@ -678,8 +683,9 @@ func _anti_air(f: Fighter, dist: int) -> void:
 	for n: String in ["5A", "5B", "5C", "2C"]:
 		if normals.has(n) and int(normals[n]["start"]) >= 0 and int(normals[n]["start"]) < 14 and int(normals[n]["top"]) < top:
 			best = n; top = int(normals[n]["top"])
-	if rng.randf() < float(p["shield"]):
+	if _shield_rest <= 0 and rng.randf() < float(p["shield"]):
 		_press(5, "D", 8); _use("shield")
+		_shield_rest = SHIELD_REST
 	else:
 		_press(2 if best[0] == "2" else 5, best[1])
 

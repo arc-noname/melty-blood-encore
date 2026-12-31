@@ -239,6 +239,7 @@ func guard_crush(attacker: Fighter, proj: Dictionary) -> void:
 		vec_time = int(b.get("gtime", 0))
 		hitstun = -1
 		ukemi = 9999
+		ukemi_all = 9999
 		return
 	var crouch := stance == "crouch"
 	var pat := "guard_crush_crouch" if crouch else "guard_crush"

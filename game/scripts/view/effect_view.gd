@@ -44,6 +44,8 @@ func _ready() -> void:
 	_top.draw.connect(func(): _draw_items(_top, Pass.TOP))
 	add_child(_top)
 
+const DIGITS := ["カウント番号"]
+
 static func fx_material(sub: bool) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = SpriteSkin.fx_shader(sub)
@@ -126,7 +128,7 @@ func _draw_items(ci: CanvasItem, step: Pass) -> void:
 		else:
 			wp = wp.round()
 		var local := wp if world_space else wp - fighter.position
-		var fc := float(e["facing"])
+		var fc := 1.0 if DIGITS.has(fighter.data["patterns"][e["pat"]].get("name_jp", "")) else float(e["facing"])
 		skin.draw_fx(ci, Transform2D(0.0, Vector2(grow * fc, grow), 0.0, local) \
 			* Transform2D(float(e.get("rot", 0.0)) * TAU, Vector2(e.get("sx", 1.0), e.get("sy", 1.0)), 0.0, Vector2.ZERO) \
 			* Transform2D(0.0, Vector2(fc, 1.0), 0.0, Vector2.ZERO) * SpriteSkin.layer_xform(Vector2.ZERO, fc, f), f)

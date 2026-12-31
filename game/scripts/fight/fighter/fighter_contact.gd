@@ -390,7 +390,6 @@ func wall_bounce(away: int) -> void:
 	vec_time = int(b.get("gtime", 0))
 	air_tech_ok = true
 	can_gtech = true
-	ukemi = int(b.get("ukemi", 12))
 	bound_dir = away * facing
 	Fighter.start_shake(WALL_SHAKE, 1)
 	sys_events.append({"kind": "se", "bank": 0, "id": WALL_SE, "n": 1, "prob": 0})

@@ -27,7 +27,7 @@ var online_items := [
 		"help": "A room for 2 to 8 players over Tailscale, another VPN, a local network or an open port.",
 		"say": "Create a room and get its code. Match rules are set here too."},
 	{"id": ITEM_JOIN, "text": "JOIN BY CODE",
-		"help": "The host sees the 8-character code on their screen.",
+		"help": "The host sees the 10-character code on their screen.",
 		"say": "Join someone's room with its code."},
 	{"id": ITEM_QUICK, "text": "BY ADDRESS",
 		"help": "The host's IP address, for example from Tailscale. The port is optional.",

@@ -396,6 +396,7 @@ func _land_tech(h: Hit) -> void:
 	ukemi = int(h.atk.get("untech", h.bound.get("ukemi", 0)))
 	if not h.has(ATF1_DOWN_VEC):
 		ukemi = decayed_untech(ukemi)
+	ukemi_all = ukemi
 	if h.has(ATF1_UNTECH_PEN):
 		untech_pen += 1
 	air_tech_ok = not h.has(ATF1_NO_TECH) and h.counter == 0
@@ -407,7 +408,6 @@ func _land_counter(h: Hit) -> void:
 	hitstop = hitstop * 2 + (4 if h.counter == 2 else 2)
 	if h.armored:
 		return
-	ukemi = 9999
 	counter_hit = true
 	h.attacker.hud_msgs.append(HUD_COUNTER)
 

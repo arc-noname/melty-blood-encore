@@ -3,6 +3,7 @@ class_name FighterGrabs
 extends FighterBase
 
 var ukemi := 0
+var ukemi_all := 0
 var combo_hits := 0
 var dmg_hits := 0
 var combo_damage := 0
@@ -239,6 +240,7 @@ func release_held(g: Dictionary) -> void:
 			v.pos_y = -1
 		v.hitstun = -1
 		v.ukemi = 9999 if int(g.get("untech", 0)) == 0 else int(g["untech"])
+		v.ukemi_all = v.ukemi
 		v.air_tech_ok = true
 		v.can_gtech = not g.get("hard", false)
 	else:
@@ -270,6 +272,7 @@ func _orphan_hold() -> void:
 	if air:
 		v.set_pattern("hit_air")
 		v.ukemi = 9999
+		v.ukemi_all = 9999
 
 func _hold_passes(name: String, frame: int) -> bool:
 	var frs: Array = data["patterns"].get(name, {}).get("frames", [])
@@ -297,6 +300,7 @@ func drop_held() -> void:
 		v.acc_y = 150
 		v.hitstun = -1
 		v.ukemi = 0
+		v.ukemi_all = 0
 		v.air_tech_ok = true
 	else:
 		v.set_pattern("stand")
