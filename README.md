@@ -77,6 +77,8 @@ Optional steps:
   python -X utf8 tools/make_build.py --godot="C:/Godot/Godot_v4.6.2-stable_win64.exe"
   ```
 
+  Sprites, voices and stages are packed into `game/packs/*.pck`, one file per fighter: identical files are stored once and PNG becomes lossless WebP, which halves the size. The first run takes about 10 minutes, later ones reuse the cache. Add `--loose` to keep ordinary files. `Unpack sprites.bat` in the build gets the originals back for making mods.
+
 - **DualSense haptics.** Builds a small helper with the C# compiler that ships with Windows. Without it the pad uses ordinary vibration.
 
   ```powershell

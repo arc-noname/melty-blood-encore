@@ -63,7 +63,7 @@ func _length(path: String, stream: AudioStream) -> float:
 		return stream.get_length()
 	var key := "len " + path
 	if not _cache.has(key):
-		_cache[key] = AudioStreamWAV.load_from_file(ProjectSettings.globalize_path(path))
+		_cache[key] = AudioStreamWAV.load_from_file(Mods.own(path))
 	return _cache[key].get_length() if _cache[key] != null else stream.get_length()
 
 var net_frame := -1

@@ -4,6 +4,8 @@
 
 The path can also be given in the GODOT environment variable. Both the standard and the .NET edition of Godot work;
 for the .NET edition the script also copies GodotSharp and the installed .NET 8 runtime.
+
+Sprites, voices and stages go into game/packs/*.pck (see pack_data.py); --loose keeps them as ordinary files.
 """
 import glob
 import json
@@ -13,6 +15,9 @@ import sys
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from shutil import copy2
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pack_data  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = 'Melty Blood Encore'
@@ -91,14 +96,22 @@ def main():
             job += tree(os.path.join(base, sub), os.path.join(eng, 'dotnet', sub))
         job += [(os.path.join(base, f), os.path.join(eng, 'dotnet', f)) for f in ('LICENSE.txt', 'ThirdPartyNotices.txt')
                 if os.path.exists(os.path.join(base, f))]
+    game, packed = os.path.join(OUT, 'game'), set()
+    if '--loose' not in sys.argv:
+        print('packing, the first run takes about 10 minutes', flush=True)
+        job, packed = pack_data.pack(job, game, godot)
     with ThreadPoolExecutor(8) as ex:
         list(ex.map(copy, job))
     with open(os.path.join(OUT, 'Play.bat'), 'w', encoding='ascii', newline='\r\n') as f:
         f.write(BAT)
-    want = {d for _, d in job}
-    for p, _ in list(tree(os.path.join(OUT, 'game', 'scripts'), '')):   # two copies of one class_name would not load
+    if packed:
+        with open(os.path.join(OUT, 'Unpack sprites.bat'), 'w', encoding='ascii', newline='\r\n') as f:
+            f.write(pack_data.UNPACK)
+    want = {d for _, d in job} | packed
+    for p, _ in list(tree(game, '')):   # left from an earlier build; two copies of one class_name would not load
         if p not in want:
             os.remove(p)
+    pack_data.prune(game)
     files = [os.path.join(r, x) for r, _, fs in os.walk(OUT) for x in fs]
     print(OUT, len(files), 'files,', sum(map(os.path.getsize, files)) // 2**20, 'MB')
     if '--zip' in sys.argv:

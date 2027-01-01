@@ -46,7 +46,20 @@ static var _patches := {}
 static var stamp := 0
 static var _dirs := {}
 
+const LINKS := "res://links.json"
+static var _links := {}
+static var _at: Array = []
+
 static func _static_init() -> void:
+	if FileAccess.file_exists(LINKS):
+		var d = _parse(LINKS)
+		if d is Dictionary:
+			_links = d["files"]
+			_at = d["at"]
+		var at := ProjectSettings.globalize_path("res://packs/")
+		for f in DirAccess.get_files_at(at):
+			if f.get_extension() == "pck" and not ProjectSettings.load_resource_pack(at + f, false):
+				push_error("cannot open packs/" + f)
 	root = _find_root()
 	scan()
 
@@ -72,13 +85,29 @@ static func file(p: String) -> String:
 		var f = _files.get(_key(p))
 		if f != null:
 			return f
-	return ProjectSettings.globalize_path(p)
+	return own(p)
 
 static func exists(p: String) -> bool:
-	return _files.has(_key(p)) or FileAccess.file_exists(p)
+	return _files.has(_key(p)) or own_exists(p)
+
+static func own(p: String) -> String:
+	var l = _link(p)
+	if l == null:
+		return ProjectSettings.globalize_path(p)
+	return "res://" + (l if l is String else String(_at[int(l)]).replace("*", p.get_file().get_basename().to_lower()))
+
+static func own_exists(p: String) -> bool:
+	return _link(p) != null or FileAccess.file_exists(p)
+
+static func _link(p: String) -> Variant:
+	if _links.is_empty():
+		return null
+	var k := _key(p)
+	var d = _links.get(k.get_base_dir())
+	return d.get(k.get_file()) if d != null else null
 
 static func replaced(p: String) -> bool:
-	return _files.has(_key(p)) and FileAccess.file_exists(p)
+	return _files.has(_key(p)) and own_exists(p)
 
 static func json(p: String) -> Variant:
 	var d = _parse(file(p)) if exists(p) else null
@@ -114,7 +143,12 @@ static func patch(base: Variant, p: Variant) -> Variant:
 	return out
 
 static func files(dir: String) -> PackedStringArray:
-	return _names(dir, false, DirAccess.get_files_at(dir) if DirAccess.dir_exists_absolute(dir) else PackedStringArray())
+	var at := dir if _links.is_empty() else ProjectSettings.globalize_path(dir)
+	var out := DirAccess.get_files_at(at) if DirAccess.dir_exists_absolute(at) else PackedStringArray()
+	var l: Dictionary = _links.get(_key(dir).trim_suffix("/"), {})
+	for n: String in l:
+		out.append(l[n].get_file() if l[n] is String and l[n].get_file().to_lower() == n else n)
+	return _names(dir, false, out)
 
 static func dirs(dir: String) -> PackedStringArray:
 	return _names(dir, true, DirAccess.get_directories_at(dir) if DirAccess.dir_exists_absolute(dir) else PackedStringArray())

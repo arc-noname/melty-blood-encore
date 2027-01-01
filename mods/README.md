@@ -19,6 +19,8 @@ Inside are the same folders as in `game/`, and one simple rule applies:
 - a **new** file is added: `chars/ivan.json` is a new fighter;
 - `name.patch.json` **edits fields** of `name.json` without replacing the whole file, so several mods can change one fighter.
 
+In a build the original sprites, voices and stages sit in `game/packs/*.pck`. This does not change anything for mods: use the usual path with `.png` or `.wav`, and your file wins over the packed one. To get the originals as ordinary files, run `Unpack sprites.bat` next to `Play.bat`: type a fighter folder (`arc`), `stages`, or press Enter for everything, and they appear in `unpacked/` under the same paths.
+
 Folders whose names start with `_` or `.` are skipped, which is handy for drafts.
 
 ## mod.json
