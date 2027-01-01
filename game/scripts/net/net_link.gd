@@ -2,7 +2,7 @@ class_name NetLink
 extends Node
 ##
 
-const PROTO := 4
+const PROTO := 5
 const PORT := 17420
 const PORTS := 8
 const SEATS_MAX := 8

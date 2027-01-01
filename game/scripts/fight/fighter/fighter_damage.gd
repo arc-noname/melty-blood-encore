@@ -129,8 +129,6 @@ func decayed_untech(base: int) -> int:
 		base = int(floor(base - (g - 0.072) / 0.928 * 19.0))
 	return maxi(base - untech_pen, 3)
 
-const GUARD_MISS_BLOCKING := 1 << 12
-
 const KO_VEL := [900, -1900, 0, 140]
 
 func start_ko(from_dir: int) -> void:

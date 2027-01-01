@@ -478,10 +478,14 @@ func check_hit(def: Fighter) -> Dictionary:
 				return atk
 	return {}
 
+const GUARD_MISS_BLOCKING := 1 << 12
+
 func touchable(atk: Dictionary) -> bool:
 	var g := int(atk["guard"])
-	if not g & 0x6F00:
+	if not g & 0x7F00:
 		return true
+	if g & GUARD_MISS_BLOCKING and blockstun != 0:
+		return false
 	if g & 0x100 and stance == "stand" or g & 0x200 and stance == "air" or g & 0x400 and stance == "crouch":
 		return false
 	var lying := is_lying()

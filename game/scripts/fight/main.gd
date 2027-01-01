@@ -199,6 +199,7 @@ func _start_versus() -> void:
 func _setup_p2_versus() -> void:
 	p2.guard_mode = 0
 	p2.auto_tech = false
+	p2.gtech_mode = 0
 	var net := not Main.fixed_cfg().is_empty()
 	p2.controlled = not Settings.vs_cpu and not net
 	p2.bot = BotController.new(Settings.vs_level) if Settings.vs_cpu and not net else null
